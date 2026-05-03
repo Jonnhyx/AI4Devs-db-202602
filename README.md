@@ -82,38 +82,45 @@ The backend server will be running at http://localhost:3010 and the frontend wil
 
 This project uses Docker to run a PostgreSQL database. Here's how to set it up:
 
-Install Docker on your machine if you haven't already. You can download it from here.
-Navigate to the root directory of the project in your terminal.
-Run the following command to start the Docker container:
+1. Install Docker on your machine if you have not already.
+2. Navigate to the project root directory (where `docker-compose.yml` and `.env` are located).
+3. Start the PostgreSQL container:
 
 ```
-docker-compose up -d
+docker compose up -d
 ```
 
-This will start a PostgreSQL database in a Docker container. The -d flag runs the container in detached mode, meaning it runs in the background.
+This starts PostgreSQL in detached mode.
 
-To access the PostgreSQL database, you can use any PostgreSQL client with the following connection details:
+Connection details in this repository are read from `.env`:
 
 - Host: localhost
-- Port: 5432
-- User: postgres
-- Password: password
-- Database: mydatabase
+- Port: DB_PORT
+- User: DB_USER
+- Password: DB_PASSWORD
+- Database: DB_NAME
 
-Please replace User, Password, and Database with the actual user, password, and database name specified in your .env file.
+You can also build the connection string as:
+
+```
+postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${DB_NAME}
+```
 
 To stop the Docker container, run the following command:
 ```
-docker-compose down
+docker compose down
 ```
 
 To generate the database using Prisma, follow these steps:
 
-1. Make sure that the .env file in the root directory of the backend contains the DATABASE_URL variable with the correct connection string to your PostgreSQL database. If it doesn't work, try replacing the full URL directly in schema.prisma, in the `url` variable.
+1. Make sure `DATABASE_URL` is defined in `.env` at the project root. Prisma reads `env("DATABASE_URL")` from `backend/prisma/schema.prisma`.
 
-2. Open a terminal and navigate to the backend directory where the schema.prisma file is located.
+2. Open a terminal and navigate to the backend directory:
+```
+cd backend
+```
 
-3. Run the following command to apply the migrations to your database:
+3. Apply migrations:
 ```
 npx prisma migrate dev
 ```
@@ -238,33 +245,40 @@ El servidor backend estará corriendo en http://localhost:3010 y el frontend est
 
 Este proyecto usa Docker para ejecutar una base de datos PostgreSQL. Así es cómo ponerlo en marcha:
 
-Instala Docker en tu máquina si aún no lo has hecho. Puedes descargarlo desde aquí.
-Navega al directorio raíz del proyecto en tu terminal.
-Ejecuta el siguiente comando para iniciar el contenedor Docker:
+1. Instala Docker en tu máquina si aún no lo has hecho.
+2. Navega al directorio raíz del proyecto (donde están `docker-compose.yml` y `.env`).
+3. Ejecuta el siguiente comando para iniciar el contenedor Docker:
 ```
-docker-compose up -d
+docker compose up -d
 ```
-Esto iniciará una base de datos PostgreSQL en un contenedor Docker. La bandera -d corre el contenedor en modo separado, lo que significa que se ejecuta en segundo plano.
+Esto iniciará PostgreSQL en segundo plano (modo detached).
 
-Para acceder a la base de datos PostgreSQL, puedes usar cualquier cliente PostgreSQL con los siguientes detalles de conexión:
+La conexión se configura con las variables del archivo `.env` de este repositorio:
  - Host: localhost
- - Port: 5432
- - User: postgres
- - Password: password
- - Database: mydatabase
+ - Port: DB_PORT
+ - User: DB_USER
+ - Password: DB_PASSWORD
+ - Database: DB_NAME
 
-Por favor, reemplaza User, Password y Database con el usuario, la contraseña y el nombre de la base de datos reales especificados en tu archivo .env.
+También puedes usar esta URL completa:
+
+```
+postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${DB_NAME}
+```
 
 Para detener el contenedor Docker, ejecuta el siguiente comando:
 ```
-docker-compose down
+docker compose down
 ```
 
 Para generar la base de datos utilizando Prisma, sigue estos pasos:
 
-1. Asegúrate de que el archivo `.env` en el directorio raíz del backend contenga la variable `DATABASE_URL` con la cadena de conexión correcta a tu base de datos PostgreSQL. Si no te funciona, prueba a reemplazar la URL completa directamente en `schema.prisma`, en la variable `url`.
+1. Asegurate de que la variable `DATABASE_URL` este definida en `.env` en la raiz del proyecto. Prisma la lee desde `backend/prisma/schema.prisma` con `env("DATABASE_URL")`.
 
-2. Abre una terminal y navega al directorio del backend donde se encuentra el archivo `schema.prisma`.
+2. Abre una terminal y navega al directorio del backend:
+```
+cd backend
+```
 
 3. Ejecuta el siguiente comando para aplicar las migraciones a tu base de datos:
 ```
